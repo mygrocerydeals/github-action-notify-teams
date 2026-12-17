@@ -80,3 +80,18 @@ Note: The colour theme of the message card is a result of the teams-msg-type inp
 | info        | :blue_heart:  |
 | success     | :green_heart: |
 | failure     | :heart:       |
+
+## Running the pull request checks locally
+
+`.github/workflows/workflow.yml` (**Test and Release**) runs on every pull request, Draft or ready for review, and on every push to `main`. Its **Python Lint** job runs these checks, which you can run locally with Python 3.10 (the version CI uses):
+
+```bash
+pip install pylint black                      # CI installs the latest of both, unpinned
+(cd src && black --check .)                   # Black Formatter
+pip install -r requirements.txt
+(cd src && find . -type f -name "*.py" | xargs pylint)   # Pylint
+```
+
+`black .` (in `src`) reformats the files instead of only checking them. The job's last step, **Bump version and push tag**, runs only in CI.
+
+When every check passes, follow [Marking your pull request ready](https://docs.mygrocerydeals.com/devops-guide/how-to-articles/pull-request-review-queue/#marking-your-pull-request-ready) in the Pull Request Review Queue guide.
